@@ -1,26 +1,29 @@
 {
-  "schema": "ftl.assignments/1",
-  "updated": "2026-08-30",
+  "schema": "ftl.assignments/2",
+  "updated": "2026-11-30",
+  "note": "4 blocks/day, no swing. Micro tracks redrafted from summer 2025 Year 1 binders; Macro awaits Year 2 binders.",
   "slots": {
-    "LIFE-MACRO-D1-B3": {
-      "primary": [
-        "FTL-BIO-0028"
-      ],
-      "secondary": [
-        "FTL-BIO-0039"
-      ]
-    },
     "LIFE-MICRO-D1-B1": {
       "primary": [
         "FTL-BIO-0065"
       ],
-      "secondary": [
-        "FTL-BIO-0038"
-      ]
+      "secondary": []
+    },
+    "LIFE-MICRO-D1-B2": {
+      "primary": [
+        "FTL-BIO-0067"
+      ],
+      "secondary": []
     },
     "LIFE-MICRO-D1-B3": {
       "primary": [
-        "FTL-BIO-0067"
+        "FTL-BIO-0038"
+      ],
+      "secondary": []
+    },
+    "LIFE-MICRO-D1-B4": {
+      "primary": [
+        "TBD-LIFE-UPCLOSE"
       ],
       "secondary": []
     },
@@ -29,15 +32,32 @@
         "FTL-BIO-0034"
       ],
       "secondary": [
-        "FTL-BIO-0033",
-        "FTL-BIO-0066"
+        "FTL-BIO-0033"
+      ]
+    },
+    "LIFE-MICRO-D2-B2": {
+      "primary": [
+        "FTL-BIO-0018"
+      ],
+      "secondary": [
+        "FTL-BIO-0021"
       ]
     },
     "LIFE-MICRO-D2-B3": {
       "primary": [
-        "FTL-VER-0182"
+        "FTL-BIO-0020"
       ],
-      "secondary": []
+      "secondary": [
+        "FTL-BIO-0066"
+      ]
+    },
+    "LIFE-MICRO-D2-B4": {
+      "primary": [
+        "FTL-BIO-0017"
+      ],
+      "secondary": [
+        "FTL-VER-0182"
+      ]
     },
     "LIFE-MICRO-D3-B1": {
       "primary": [
@@ -47,9 +67,21 @@
         "FTL-BIO-0030"
       ]
     },
-    "LIFE-MICRO-D3-B3": {
+    "LIFE-MICRO-D3-B2": {
       "primary": [
         "FTL-BIO-0002"
+      ],
+      "secondary": []
+    },
+    "LIFE-MICRO-D3-B3": {
+      "primary": [
+        "FTL-BIO-0028"
+      ],
+      "secondary": []
+    },
+    "LIFE-MICRO-D3-B4": {
+      "primary": [
+        "FTL-BIO-0039"
       ],
       "secondary": []
     },
@@ -57,43 +89,81 @@
       "primary": [
         "FTL-BIO-0026"
       ],
-      "secondary": [
-        "FTL-BIO-0023"
-      ]
+      "secondary": []
     },
-    "PHYS-MACRO-D4-B2": {
-      "primary": [],
+    "LIFE-MICRO-D4-B2": {
+      "primary": [
+        "FTL-BIO-0023"
+      ],
+      "secondary": []
+    },
+    "LIFE-MICRO-D4-B3": {
+      "primary": [
+        "TBD-LIFE-TASTE"
+      ],
+      "secondary": []
+    },
+    "LIFE-MICRO-D4-B4": {
+      "primary": [
+        "FTL-BIO-0007"
+      ],
       "secondary": [
-        "FTL-PHYS-0054"
+        "TBD-LIFE-GREENHOUSE"
       ]
     },
     "PHYS-MICRO-D1-B1": {
       "primary": [
         "FTL-CHEM-0019"
       ],
-      "secondary": [
-        "FTL-CHEM-0034",
-        "FTL-CHEM-0027",
-        "FTL-CHEM-0045"
-      ]
+      "secondary": []
+    },
+    "PHYS-MICRO-D1-B2": {
+      "primary": [
+        "FTL-CHEM-0018"
+      ],
+      "secondary": []
     },
     "PHYS-MICRO-D1-B3": {
       "primary": [
-        "FTL-CHEM-0035"
+        "FTL-PHYS-0054"
       ],
-      "secondary": [
-        "FTL-CHEM-0025",
-        "FTL-CHEM-0030"
-      ]
+      "secondary": []
+    },
+    "PHYS-MICRO-D1-B4": {
+      "primary": [
+        "FTL-CHEM-0034"
+      ],
+      "secondary": []
     },
     "PHYS-MICRO-D2-B1": {
       "primary": [
         "FTL-CHEM-0054"
       ],
       "secondary": [
-        "FTL-CHEM-0056",
+        "FTL-CHEM-0056"
+      ]
+    },
+    "PHYS-MICRO-D2-B2": {
+      "primary": [
+        "FTL-CHEM-0035"
+      ],
+      "secondary": [
+        "TBD-PHYS-DRYICE"
+      ]
+    },
+    "PHYS-MICRO-D2-B3": {
+      "primary": [
+        "FTL-CHEM-0045"
+      ],
+      "secondary": [
         "FTL-CHEM-0049"
       ]
+    },
+    "PHYS-MICRO-D2-B4": {
+      "primary": [
+        "FTL-CHEM-0030"
+      ],
+      "secondary": []
     },
     "PHYS-MICRO-D3-B1": {
       "primary": [
@@ -103,7 +173,7 @@
         "FTL-CHEM-0061"
       ]
     },
-    "PHYS-MICRO-D3-B3": {
+    "PHYS-MICRO-D3-B2": {
       "primary": [
         "FTL-CHEM-0009"
       ],
@@ -111,12 +181,25 @@
         "FTL-CHEM-0037"
       ]
     },
+    "PHYS-MICRO-D3-B3": {
+      "primary": [
+        "TBD-PHYS-SPEED"
+      ],
+      "secondary": [
+        "TBD-PHYS-RECKONED"
+      ]
+    },
+    "PHYS-MICRO-D3-B4": {
+      "primary": [
+        "FTL-CHEM-0027"
+      ],
+      "secondary": []
+    },
     "PHYS-MICRO-D4-B1": {
       "primary": [
         "FTL-CHEM-0013"
       ],
       "secondary": [
-        "FTL-CHEM-0012",
         "FTL-CHEM-0026"
       ]
     },
@@ -131,6 +214,14 @@
         "FTL-PHYS-0102"
       ],
       "secondary": []
+    },
+    "PHYS-MICRO-D4-B4": {
+      "primary": [
+        "FTL-CHEM-0012"
+      ],
+      "secondary": [
+        "FTL-CHEM-0025"
+      ]
     }
   }
 }

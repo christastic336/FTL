@@ -355,7 +355,9 @@ function favSummary(){
    BLOCK PLAN
    Slot definitions come from FTL_KAS_Crosswalk_1 (SEP / KAS PE /
    OpenSciEd per block) and FTL_Gap_Map_Schedule (strand + swing
-   pattern). 4 track-years x 4 days x 3 lab blocks = 48 slots.
+   pattern). 4 track-years x 4 days x 4 open blocks = 64 slots (Dec 2026 redesign:
+   no swing block, no discipline locked to a block; each lesson carries
+   its own discipline label).
    Assignments are NOT stored in the browser as the record of
    truth - they live in assignments.json in the repo. The browser
    only holds an unsaved draft until you export and commit.
@@ -373,55 +375,72 @@ const DAYTOPICS={
   "PHYS-MACRO":["Energy & Momentum Conservation / Energy in Chemical Systems","Fluids & Equations of State / Gas Laws & States of Matter","Thermal Energy, Work & Engines / Thermodynamics & Calorimetry","Charges & Electrical Energy / Electrochemistry"]
 };
 const BLOCKS={
-"LIFE-MICRO-D1-B1":{strand:"Biology",topic:"Macromolecules & water properties",sep:["S5"],pe:["HS-LS1-6"],ose:["B.2"],close:"Supporting",status:"Intended"},
-"LIFE-MICRO-D1-B2":{strand:"Env Science",topic:"Field water chemistry (DO, pH, ppm)",sep:["S4","S5"],pe:["HS-ESS2-5"],ose:["C.3"],close:"Supporting",status:"Intended"},
-"LIFE-MICRO-D1-B3":{strand:"Biology",topic:"Macromolecule ID task",sep:["S5"],pe:["HS-LS1-6"],ose:["B.2"],close:"Foundational",status:"Intended"},
-"LIFE-MICRO-D2-B1":{strand:"Biology",topic:"Enzyme / reaction-rate lab",sep:["S4"],pe:["HS-PS1-5","HS-LS1-7"],ose:["B.2"],close:"Supporting",status:"Intended"},
-"LIFE-MICRO-D2-B2":{strand:"Env Science",topic:"Decomposition / biogeochemical cycling",sep:["S4","S5"],pe:["HS-LS2-3","HS-ESS2-6"],ose:["B.2"],close:"Direct",status:"Intended"},
-"LIFE-MICRO-D2-B3":{strand:"Env Science",topic:"Biogeochemical-cycle model",sep:["S2"],pe:["HS-LS2-5"],ose:["B.2"],close:"Supporting",status:"Intended"},
-"LIFE-MICRO-D3-B1":{strand:"Biology",topic:"Cell structure-function; article to CER",sep:["S2","S7"],pe:["HS-LS1-2"],ose:["B.3"],close:"Direct",status:"Intended"},
-"LIFE-MICRO-D3-B2":{strand:"Env Science",topic:"Adaptation - transpiration, salinity",sep:["S2","S7"],pe:["HS-LS1-3"],ose:["B.3"],close:"Foundational",status:"Intended"},
-"LIFE-MICRO-D3-B3":{strand:"Biology",topic:"Structure-function + article-to-CER",sep:["S7","S8"],pe:["HS-LS1-2"],ose:["B.3"],close:"Supporting",status:"Intended"},
-"LIFE-MICRO-D4-B1":{strand:"Biology",topic:"Osmosis / diffusion - experimental design",sep:["S3","S4"],pe:["HS-LS1-3"],ose:["B.3"],close:"Direct",status:"Intended"},
-"LIFE-MICRO-D4-B2":{strand:"Env Science",topic:"Water potential in aquatic organisms",sep:["S3","S4"],pe:["HS-LS1-3"],ose:["B.3"],close:"Supporting",status:"Intended"},
-"LIFE-MICRO-D4-B3":{strand:"Env Science",topic:"Homeostasis under environmental stress",sep:["S3"],pe:["HS-LS1-3"],ose:["B.3"],close:"Supporting",status:"Intended"},
-"LIFE-MACRO-D1-B1":{strand:"Biology",topic:"Mendelian genetics - crosses, probability",sep:["S5"],pe:["HS-LS3-3","HS-LS3-1"],ose:["B.3"],close:"Direct",status:"Intended"},
-"LIFE-MACRO-D1-B2":{strand:"Env Science",topic:"Population variation & data",sep:["S4"],pe:["HS-LS2-2"],ose:["B.1"],close:"Supporting",status:"Intended"},
-"LIFE-MACRO-D1-B3":{strand:"Biology",topic:"Genetics data task",sep:["S4","S5"],pe:["HS-LS3-3"],ose:["B.3"],close:"Supporting",status:"Intended"},
-"LIFE-MACRO-D2-B1":{strand:"Biology",topic:"Natural selection with data to CER",sep:["S7","S6"],pe:["HS-LS4-2","HS-LS4-4"],ose:["B.4"],close:"Direct",status:"Intended"},
-"LIFE-MACRO-D2-B2":{strand:"Env Science",topic:"Selection pressures, invasive species",sep:["S7","S4"],pe:["HS-LS4-5"],ose:["B.4"],close:"Direct",status:"Intended"},
-"LIFE-MACRO-D2-B3":{strand:"Env Science",topic:"Resistance / population dynamics",sep:["S4"],pe:["HS-LS4-5","HS-LS2-2"],ose:["B.4","B.1"],close:"Supporting",status:"Intended"},
-"LIFE-MACRO-D3-B1":{strand:"Biology",topic:"Phylogeny - tree models",sep:["S2"],pe:["HS-LS4-1"],ose:["B.5"],close:"Direct",status:"Intended"},
-"LIFE-MACRO-D3-B2":{strand:"Env Science",topic:"Biodiversity indices (Simpson / Shannon)",sep:["S5"],pe:["HS-LS2-2"],ose:["B.1"],close:"Direct",status:"Intended"},
-"LIFE-MACRO-D3-B3":{strand:"Biology",topic:"Diversity / classification task",sep:["S2","S4"],pe:["HS-LS4-1","HS-LS2-2"],ose:["B.5","B.1"],close:"Supporting",status:"Intended"},
-"LIFE-MACRO-D4-B1":{strand:"Biology",topic:"Ecosystem energy flow (10% rule)",sep:["S5"],pe:["HS-LS2-4","HS-LS2-3"],ose:["B.2","B.1"],close:"Direct",status:"Intended"},
-"LIFE-MACRO-D4-B2":{strand:"Env Science",topic:"Energy pyramids, ecology, human impact",sep:["S4","S5"],pe:["HS-LS2-7","HS-LS2-1"],ose:["B.1"],close:"Direct",status:"Intended"},
-"LIFE-MACRO-D4-B3":{strand:"Env Science",topic:"Human-impact / cycling task",sep:["S5","S4"],pe:["HS-LS2-7","HS-ESS3-6"],ose:["B.1","B.2"],close:"Supporting",status:"Intended"},
-"PHYS-MICRO-D1-B1":{strand:"Chemistry",topic:"Matter structure & states - measurement",sep:["S5","S4"],pe:["HS-PS1-1","HS-PS1-3"],ose:["C.2","C.3"],close:"Foundational",status:"Intended"},
-"PHYS-MICRO-D1-B2":{strand:"Physics",topic:"Fundamental forces - force diagrams",sep:["S2"],pe:["HS-PS2-1"],ose:["P.2"],close:"Foundational",status:"Intended"},
-"PHYS-MICRO-D1-B3":{strand:"Chemistry",topic:"States-of-matter measurement task",sep:["S4"],pe:["HS-PS1-3"],ose:["C.2"],close:"Foundational",status:"Intended"},
-"PHYS-MICRO-D2-B1":{strand:"Chemistry",topic:"Bonding & nomenclature - models",sep:["S2"],pe:["HS-PS1-1","HS-PS1-2"],ose:["C.3"],close:"Supporting",status:"Intended"},
-"PHYS-MICRO-D2-B2":{strand:"Physics",topic:"Waves & light - wave-data graphing",sep:["S4"],pe:["HS-PS4-1"],ose:["P.5"],close:"Supporting",status:"Intended"},
-"PHYS-MICRO-D2-B3":{strand:"Physics",topic:"Waves / light task",sep:["S4"],pe:["HS-PS4-1"],ose:["P.5"],close:"Foundational",status:"Intended"},
-"PHYS-MICRO-D3-B1":{strand:"Chemistry",topic:"Stoichiometry ratio task",sep:["S5"],pe:["HS-PS1-7"],ose:["C.4"],close:"Supporting",status:"Intended"},
-"PHYS-MICRO-D3-B2":{strand:"Physics",topic:"Rectilinear motion - linearization",sep:["S4","S5"],pe:["HS-PS2-1"],ose:["P.2"],close:"Direct",status:"Intended"},
-"PHYS-MICRO-D3-B3":{strand:"Chemistry",topic:"Stoichiometry lab",sep:["S5"],pe:["HS-PS1-7"],ose:["C.4"],close:"Foundational",status:"Intended"},
-"PHYS-MICRO-D4-B1":{strand:"Chemistry",topic:"Solutions & IMFs investigation",sep:["S3"],pe:["HS-PS1-3"],ose:["C.3"],close:"Supporting",status:"Intended"},
-"PHYS-MICRO-D4-B2":{strand:"Physics",topic:"Energy levels - energy-bar / LOL",sep:["S2"],pe:["HS-PS3-2"],ose:["P.1"],close:"Foundational",status:"Intended"},
-"PHYS-MICRO-D4-B3":{strand:"Physics",topic:"Energy-representation task",sep:["S2"],pe:["HS-PS3-2"],ose:["P.1"],close:"Foundational",status:"Intended"},
-"PHYS-MACRO-D1-B1":{strand:"Chemistry",topic:"Energy in chemical systems (bond / reaction energy)",sep:["S5"],pe:["HS-PS1-4"],ose:["C.5"],close:"Supporting",status:"Intended"},
-"PHYS-MACRO-D1-B2":{strand:"Physics",topic:"Energy & momentum - LOL charts, Hooke's, pendulum",sep:["S2","S4"],pe:["HS-PS3-2","HS-PS2-2"],ose:["P.1","P.3"],close:"Direct",status:"Built"},
-"PHYS-MACRO-D1-B3":{strand:"Physics",topic:"Collision impulse / elastic to grav PE (override)",sep:["S4","S2"],pe:["HS-PS2-2","HS-PS2-3"],ose:["P.3"],close:"Direct",status:"Built"},
-"PHYS-MACRO-D2-B1":{strand:"Chemistry",topic:"Gas laws (Boyle / Charles), formula mass",sep:["S4","S5"],pe:["HS-PS3-2"],ose:["C.2"],close:"Supporting",status:"Built"},
-"PHYS-MACRO-D2-B2":{strand:"Physics",topic:"Fluids - Bernoulli, continuity, buoyancy",sep:["S4"],pe:[],ose:[],close:"Skill-only",status:"Built"},
-"PHYS-MACRO-D2-B3":{strand:"Physics",topic:"Continuity / buoyancy (fluids)",sep:["S4"],pe:[],ose:[],close:"Skill-only",status:"Built"},
-"PHYS-MACRO-D3-B1":{strand:"Chemistry",topic:"Calorimetry, specific heat",sep:["S4","S5"],pe:["HS-PS3-4"],ose:["C.1"],close:"Direct",status:"Built"},
-"PHYS-MACRO-D3-B2":{strand:"Physics",topic:"Thermo processes, PV diagrams, engines",sep:["S2"],pe:["HS-PS3-2","HS-PS3-4"],ose:["C.1","P.1"],close:"Supporting",status:"Built"},
-"PHYS-MACRO-D3-B3":{strand:"Chemistry",topic:"Enthalpy / entropy of fusion; entropy reading",sep:["S2","S8"],pe:["HS-PS1-4"],ose:["C.5"],close:"Foundational",status:"Built"},
-"PHYS-MACRO-D4-B1":{strand:"Chemistry",topic:"Electrochemistry - redox cells, electrolysis",sep:["S3","S2"],pe:["HS-PS1-2"],ose:["C.2"],close:"Supporting",status:"Built"},
-"PHYS-MACRO-D4-B2":{strand:"Physics",topic:"Electrostatics, fields, equipotential, circuits",sep:["S2"],pe:["HS-PS2-4","HS-PS3-5"],ose:["C.2","P.1"],close:"Direct",status:"Built"},
-"PHYS-MACRO-D4-B3":{strand:"Physics",topic:"Circuits / Charged Balloons FRQ",sep:["S2","S7"],pe:["HS-PS3-5","HS-PS2-4"],ose:["C.2","P.1"],close:"Direct",status:"Built"}
+"LIFE-MICRO-D1-B1":{strand:"Open",topic:"Structure & Function",sep:[],pe:[],ose:[],close:"",status:"Open"},
+"LIFE-MICRO-D1-B2":{strand:"Open",topic:"Structure & Function",sep:[],pe:[],ose:[],close:"",status:"Open"},
+"LIFE-MICRO-D1-B3":{strand:"Open",topic:"Structure & Function",sep:[],pe:[],ose:[],close:"",status:"Open"},
+"LIFE-MICRO-D1-B4":{strand:"Open",topic:"Structure & Function",sep:[],pe:[],ose:[],close:"",status:"Open"},
+"LIFE-MICRO-D2-B1":{strand:"Open",topic:"Energy & Matter",sep:[],pe:[],ose:[],close:"",status:"Open"},
+"LIFE-MICRO-D2-B2":{strand:"Open",topic:"Energy & Matter",sep:[],pe:[],ose:[],close:"",status:"Open"},
+"LIFE-MICRO-D2-B3":{strand:"Open",topic:"Energy & Matter",sep:[],pe:[],ose:[],close:"",status:"Open"},
+"LIFE-MICRO-D2-B4":{strand:"Open",topic:"Energy & Matter",sep:[],pe:[],ose:[],close:"",status:"Open"},
+"LIFE-MICRO-D3-B1":{strand:"Open",topic:"Patterns · Scale, Proportion & Quantity",sep:[],pe:[],ose:[],close:"",status:"Open"},
+"LIFE-MICRO-D3-B2":{strand:"Open",topic:"Patterns · Scale, Proportion & Quantity",sep:[],pe:[],ose:[],close:"",status:"Open"},
+"LIFE-MICRO-D3-B3":{strand:"Open",topic:"Patterns · Scale, Proportion & Quantity",sep:[],pe:[],ose:[],close:"",status:"Open"},
+"LIFE-MICRO-D3-B4":{strand:"Open",topic:"Patterns · Scale, Proportion & Quantity",sep:[],pe:[],ose:[],close:"",status:"Open"},
+"LIFE-MICRO-D4-B1":{strand:"Open",topic:"Systems · Stability & Change",sep:[],pe:[],ose:[],close:"",status:"Open"},
+"LIFE-MICRO-D4-B2":{strand:"Open",topic:"Systems · Stability & Change",sep:[],pe:[],ose:[],close:"",status:"Open"},
+"LIFE-MICRO-D4-B3":{strand:"Open",topic:"Systems · Stability & Change",sep:[],pe:[],ose:[],close:"",status:"Open"},
+"LIFE-MICRO-D4-B4":{strand:"Open",topic:"Systems · Stability & Change",sep:[],pe:[],ose:[],close:"",status:"Open"},
+"LIFE-MACRO-D1-B1":{strand:"Open",topic:"Structure & Function",sep:[],pe:[],ose:[],close:"",status:"Open"},
+"LIFE-MACRO-D1-B2":{strand:"Open",topic:"Structure & Function",sep:[],pe:[],ose:[],close:"",status:"Open"},
+"LIFE-MACRO-D1-B3":{strand:"Open",topic:"Structure & Function",sep:[],pe:[],ose:[],close:"",status:"Open"},
+"LIFE-MACRO-D1-B4":{strand:"Open",topic:"Structure & Function",sep:[],pe:[],ose:[],close:"",status:"Open"},
+"LIFE-MACRO-D2-B1":{strand:"Open",topic:"Energy & Matter",sep:[],pe:[],ose:[],close:"",status:"Open"},
+"LIFE-MACRO-D2-B2":{strand:"Open",topic:"Energy & Matter",sep:[],pe:[],ose:[],close:"",status:"Open"},
+"LIFE-MACRO-D2-B3":{strand:"Open",topic:"Energy & Matter",sep:[],pe:[],ose:[],close:"",status:"Open"},
+"LIFE-MACRO-D2-B4":{strand:"Open",topic:"Energy & Matter",sep:[],pe:[],ose:[],close:"",status:"Open"},
+"LIFE-MACRO-D3-B1":{strand:"Open",topic:"Patterns · Scale, Proportion & Quantity",sep:[],pe:[],ose:[],close:"",status:"Open"},
+"LIFE-MACRO-D3-B2":{strand:"Open",topic:"Patterns · Scale, Proportion & Quantity",sep:[],pe:[],ose:[],close:"",status:"Open"},
+"LIFE-MACRO-D3-B3":{strand:"Open",topic:"Patterns · Scale, Proportion & Quantity",sep:[],pe:[],ose:[],close:"",status:"Open"},
+"LIFE-MACRO-D3-B4":{strand:"Open",topic:"Patterns · Scale, Proportion & Quantity",sep:[],pe:[],ose:[],close:"",status:"Open"},
+"LIFE-MACRO-D4-B1":{strand:"Open",topic:"Systems · Stability & Change",sep:[],pe:[],ose:[],close:"",status:"Open"},
+"LIFE-MACRO-D4-B2":{strand:"Open",topic:"Systems · Stability & Change",sep:[],pe:[],ose:[],close:"",status:"Open"},
+"LIFE-MACRO-D4-B3":{strand:"Open",topic:"Systems · Stability & Change",sep:[],pe:[],ose:[],close:"",status:"Open"},
+"LIFE-MACRO-D4-B4":{strand:"Open",topic:"Systems · Stability & Change",sep:[],pe:[],ose:[],close:"",status:"Open"},
+"PHYS-MICRO-D1-B1":{strand:"Open",topic:"Structure & Function",sep:[],pe:[],ose:[],close:"",status:"Open"},
+"PHYS-MICRO-D1-B2":{strand:"Open",topic:"Structure & Function",sep:[],pe:[],ose:[],close:"",status:"Open"},
+"PHYS-MICRO-D1-B3":{strand:"Open",topic:"Structure & Function",sep:[],pe:[],ose:[],close:"",status:"Open"},
+"PHYS-MICRO-D1-B4":{strand:"Open",topic:"Structure & Function",sep:[],pe:[],ose:[],close:"",status:"Open"},
+"PHYS-MICRO-D2-B1":{strand:"Open",topic:"Energy & Matter",sep:[],pe:[],ose:[],close:"",status:"Open"},
+"PHYS-MICRO-D2-B2":{strand:"Open",topic:"Energy & Matter",sep:[],pe:[],ose:[],close:"",status:"Open"},
+"PHYS-MICRO-D2-B3":{strand:"Open",topic:"Energy & Matter",sep:[],pe:[],ose:[],close:"",status:"Open"},
+"PHYS-MICRO-D2-B4":{strand:"Open",topic:"Energy & Matter",sep:[],pe:[],ose:[],close:"",status:"Open"},
+"PHYS-MICRO-D3-B1":{strand:"Open",topic:"Patterns · Scale, Proportion & Quantity",sep:[],pe:[],ose:[],close:"",status:"Open"},
+"PHYS-MICRO-D3-B2":{strand:"Open",topic:"Patterns · Scale, Proportion & Quantity",sep:[],pe:[],ose:[],close:"",status:"Open"},
+"PHYS-MICRO-D3-B3":{strand:"Open",topic:"Patterns · Scale, Proportion & Quantity",sep:[],pe:[],ose:[],close:"",status:"Open"},
+"PHYS-MICRO-D3-B4":{strand:"Open",topic:"Patterns · Scale, Proportion & Quantity",sep:[],pe:[],ose:[],close:"",status:"Open"},
+"PHYS-MICRO-D4-B1":{strand:"Open",topic:"Systems · Stability & Change",sep:[],pe:[],ose:[],close:"",status:"Open"},
+"PHYS-MICRO-D4-B2":{strand:"Open",topic:"Systems · Stability & Change",sep:[],pe:[],ose:[],close:"",status:"Open"},
+"PHYS-MICRO-D4-B3":{strand:"Open",topic:"Systems · Stability & Change",sep:[],pe:[],ose:[],close:"",status:"Open"},
+"PHYS-MICRO-D4-B4":{strand:"Open",topic:"Systems · Stability & Change",sep:[],pe:[],ose:[],close:"",status:"Open"},
+"PHYS-MACRO-D1-B1":{strand:"Open",topic:"Structure & Function",sep:[],pe:[],ose:[],close:"",status:"Open"},
+"PHYS-MACRO-D1-B2":{strand:"Open",topic:"Structure & Function",sep:[],pe:[],ose:[],close:"",status:"Open"},
+"PHYS-MACRO-D1-B3":{strand:"Open",topic:"Structure & Function",sep:[],pe:[],ose:[],close:"",status:"Open"},
+"PHYS-MACRO-D1-B4":{strand:"Open",topic:"Structure & Function",sep:[],pe:[],ose:[],close:"",status:"Open"},
+"PHYS-MACRO-D2-B1":{strand:"Open",topic:"Energy & Matter",sep:[],pe:[],ose:[],close:"",status:"Open"},
+"PHYS-MACRO-D2-B2":{strand:"Open",topic:"Energy & Matter",sep:[],pe:[],ose:[],close:"",status:"Open"},
+"PHYS-MACRO-D2-B3":{strand:"Open",topic:"Energy & Matter",sep:[],pe:[],ose:[],close:"",status:"Open"},
+"PHYS-MACRO-D2-B4":{strand:"Open",topic:"Energy & Matter",sep:[],pe:[],ose:[],close:"",status:"Open"},
+"PHYS-MACRO-D3-B1":{strand:"Open",topic:"Patterns · Scale, Proportion & Quantity",sep:[],pe:[],ose:[],close:"",status:"Open"},
+"PHYS-MACRO-D3-B2":{strand:"Open",topic:"Patterns · Scale, Proportion & Quantity",sep:[],pe:[],ose:[],close:"",status:"Open"},
+"PHYS-MACRO-D3-B3":{strand:"Open",topic:"Patterns · Scale, Proportion & Quantity",sep:[],pe:[],ose:[],close:"",status:"Open"},
+"PHYS-MACRO-D3-B4":{strand:"Open",topic:"Patterns · Scale, Proportion & Quantity",sep:[],pe:[],ose:[],close:"",status:"Open"},
+"PHYS-MACRO-D4-B1":{strand:"Open",topic:"Systems · Stability & Change",sep:[],pe:[],ose:[],close:"",status:"Open"},
+"PHYS-MACRO-D4-B2":{strand:"Open",topic:"Systems · Stability & Change",sep:[],pe:[],ose:[],close:"",status:"Open"},
+"PHYS-MACRO-D4-B3":{strand:"Open",topic:"Systems · Stability & Change",sep:[],pe:[],ose:[],close:"",status:"Open"},
+"PHYS-MACRO-D4-B4":{strand:"Open",topic:"Systems · Stability & Change",sep:[],pe:[],ose:[],close:"",status:"Open"}
 };
+const PLACEHOLDERS={"TBD-LIFE-GREENHOUSE": {"title": "Greenhouse Effect (NMSI binder)", "area": "Environmental"}, "TBD-LIFE-UPCLOSE": {"title": "Up Close and Personal", "area": "Biology"}, "TBD-LIFE-TASTE": {"title": "Cell Signaling Taste Lab", "area": "Biology"}, "TBD-PHYS-DRYICE": {"title": "Dry Ice Down an Incline (Triple Point of Dry Ice)", "area": "Chemistry"}, "TBD-PHYS-SPEED": {"title": "Speed", "area": "Physics"}, "TBD-PHYS-RECKONED": {"title": "The Force to Be Reckoned With", "area": "Physics"}};
 const STRAND_AREA={"Biology":"Biology","Env Science":"Environmental","Chemistry":"Chemistry","Physics":"Physics"};
 
 /* ---------- lesson origin (Source_Archive, normalised) ---------- */
@@ -573,7 +592,7 @@ function fitCheck(d,key){
   if(ls.length && b.sep.length && !ls.some(x=>b.sep.indexOf(x)>=0))
     w.push({lvl:"soft",txt:"SEP "+ls.join("/")+" vs block "+b.sep.join("/")});
   const lp=peCodes(d.pe);
-  if(!b.pe.length) w.push({lvl:"note",txt:"Block has no KAS HS PE (practice vehicle only)"});
+  if(!b.pe.length){}
   else if(lp.length && !lp.some(x=>b.pe.indexOf(x)>=0))
     w.push({lvl:"soft",txt:"PE "+lp.join(", ")+" vs block "+b.pe.join(", ")});
   else if(!lp.length) w.push({lvl:"note",txt:"Lesson has no PE tagged"});
@@ -788,7 +807,7 @@ function buildAssignPanel(d,done){
   const guessT=((d.track||"").indexOf("Life")>=0?"LIFE":"PHYS")+"-"+(d.year==="Macro"?"MACRO":"MICRO");
   const tkSel=fld("Track / year",TRACKS.map(t=>[t.key,t.label]),TRACKS.some(t=>t.key===guessT)?guessT:"LIFE-MICRO");
   const daySel=fld("Day",[1,2,3,4].map(n=>[String(n),"Day "+n]),("1234".indexOf(String(d.day))>=0&&d.day)?String(d.day):"1");
-  const blkSel=fld("Block",[["1","Block 1 \u00b7 Strand A"],["2","Block 2 \u00b7 Strand B"],["3","Block 3 \u00b7 Swing"]],"1");
+  const blkSel=fld("Block",[["1","Block 1"],["2","Block 2"],["3","Block 3"],["4","Block 4"]],"1");
   const btns=el("div","abtns");
   const bp=el("button","abtn","Add as primary"); bp.type="button";
   const bs=el("button","abtn sec","Add as secondary"); bs.type="button";
@@ -830,11 +849,15 @@ function renderBoard(){
     hd.appendChild(el("h3",null,t.label));
     hd.appendChild(el("span","bnote",t.note));
     let f=0,pr=0,se=0;
-    for(let dy=1;dy<=4;dy++)for(let bk=1;bk<=3;bk++){
+    for(let dy=1;dy<=4;dy++)for(let bk=1;bk<=4;bk++){
       const st=PLAN.slots[t.key+"-D"+dy+"-B"+bk];
       if(st){ const a=(st.primary||[]).length,b=(st.secondary||[]).length; if(a||b)f++; pr+=a; se+=b; }
     }
-    hd.appendChild(el("span","bstat",f+"/12 blocks \u00b7 "+pr+" primary \u00b7 "+se+" secondary"));
+    hd.appendChild(el("span","bstat",f+"/16 blocks \u00b7 "+pr+" primary \u00b7 "+se+" secondary"));
+    { const mix={}; for(let dy=1;dy<=4;dy++)for(let bk=1;bk<=4;bk++){ const st=PLAN.slots[t.key+"-D"+dy+"-B"+bk]; if(!st) continue;
+        (st.primary||[]).concat(st.secondary||[]).forEach(id=>{ const ld=lessonById(id)||PLACEHOLDERS[id]; const a=(ld&&ld.area)||"Other"; mix[a]=(mix[a]||0)+1; }); }
+      const txt=Object.keys(mix).sort((a,b)=>mix[b]-mix[a]).map(a=>mix[a]+" "+a).join(" \u00b7 ");
+      if(txt) hd.appendChild(el("span","bstat bmix","Mix: "+txt)); }
     sec.appendChild(hd);
     for(let dy=1;dy<=4;dy++){
       const row=el("div","dayrow");
@@ -842,21 +865,20 @@ function renderBoard(){
       dl.appendChild(el("div","dnum","Day "+dy));
       dl.appendChild(el("div","dtop",(DAYTOPICS[t.key]||[])[dy-1]||""));
       row.appendChild(dl);
-      for(let bk=1;bk<=3;bk++){
+      for(let bk=1;bk<=4;bk++){
         const key=t.key+"-D"+dy+"-B"+bk;
         const m=slotMeta(key);
         const st=PLAN.slots[key]||{primary:[],secondary:[]};
         const nP=(st.primary||[]).length, nS=(st.secondary||[]).length;
         const cell=el("div","slot"+((nP||nS)?"":" empty"));
         const sh=el("div","shead");
-        sh.appendChild(el("span","sblk","Block "+bk+(bk===3?" \u00b7 swing":"")));
-        sh.appendChild(el("span","sstrand",m.strand));
+        sh.appendChild(el("span","sblk","Block "+bk));
         cell.appendChild(sh);
         cell.appendChild(el("div","stopic",m.topic));
         const codes=el("div","scodes");
         m.sep.forEach(x=>codes.appendChild(el("span","scode",x)));
         if(m.pe.length) m.pe.forEach(x=>codes.appendChild(el("span","scode pe",x)));
-        else codes.appendChild(el("span","scode na","no KAS HS PE"));
+        
         m.ose.forEach(x=>codes.appendChild(el("span","scode","OSE "+x)));
         cell.appendChild(codes);
         [["primary","Primary \u2014 must cover"],["secondary","Secondary \u2014 if time allows"]].forEach(pair=>{
@@ -884,8 +906,9 @@ function renderBoard(){
                 tx.appendChild(el("span","pkind nolink","no linked file"));
               }
             } else {
-              tx.appendChild(document.createTextNode("Unknown lesson "+id));
+              if(PLACEHOLDERS[id]){ tx.appendChild(document.createTextNode(PLACEHOLDERS[id].title)); tx.appendChild(el("span","pkind nolink","not in repository yet")); } else tx.appendChild(document.createTextNode("Unknown lesson "+id));
             }
+            { const ar=(ld&&ld.area)||(PLACEHOLDERS[id]&&PLACEHOLDERS[id].area); if(ar) tx.appendChild(el("span","pkind pdisc",ar)); }
             if(ld){
               const ws=fitCheck(ld,key).filter(x=>x.lvl!=="note");
               if(ws.length) tx.appendChild(el("span","pwarn"+(worstLvl(ws)==="hard"?" hard":""),ws.map(x=>x.txt).join(" \u00b7 ")));
@@ -967,7 +990,7 @@ function updateChrome(){
 }
 function render(){ if(VIEW==="plan") renderBoard(); else renderList(); updateChrome(); sizeRail(); }
 function planJSON(){
-  const out={schema:"ftl.assignments/1",updated:new Date().toISOString().slice(0,10),slots:{}};
+  const out={schema:"ftl.assignments/2",updated:new Date().toISOString().slice(0,10),slots:{}};
   Object.keys(PLAN.slots||{}).sort().forEach(k=>{
     const st=PLAN.slots[k]||{};
     if((st.primary||[]).length||(st.secondary||[]).length) out.slots[k]={primary:st.primary||[],secondary:st.secondary||[]};
