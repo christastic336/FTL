@@ -363,10 +363,10 @@ function favSummary(){
    only holds an unsaved draft until you export and commit.
    ============================================================ */
 const TRACKS=[
-  {key:"LIFE-MICRO",track:"Life",year:"Micro",label:"Life Micro",note:"Biology ⇄ Environmental Science · Year 1"},
-  {key:"LIFE-MACRO",track:"Life",year:"Macro",label:"Life Macro",note:"Biology ⇄ Environmental Science · Year 2"},
-  {key:"PHYS-MICRO",track:"Physical",year:"Micro",label:"Physical Micro",note:"Chemistry ⇄ Physics · Year 1"},
-  {key:"PHYS-MACRO",track:"Physical",year:"Macro",label:"Physical Macro",note:"Chemistry ⇄ Physics · Year 2"}
+  {key:"LIFE-MICRO",track:"Life",year:"Micro",label:"Life Micro",note:"Biology ⇄ Environmental Science · Year 1 · odd years"},
+  {key:"LIFE-MACRO",track:"Life",year:"Macro",label:"Life Macro",note:"Biology ⇄ Environmental Science · Year 2 · even years"},
+  {key:"PHYS-MICRO",track:"Physical",year:"Micro",label:"Physical Micro",note:"Chemistry ⇄ Physics · Year 1 · odd years"},
+  {key:"PHYS-MACRO",track:"Physical",year:"Macro",label:"Physical Macro",note:"Chemistry ⇄ Physics · Year 2 · even years"}
 ];
 const DAYTOPICS={
   "LIFE-MICRO":["Chemistry of Life / Matter in Living & Environmental Systems","Chemical Processes / Energy & Matter Transformations","Cell Structure & Function / Structure-Function Across Scales","Cellular Processes / Transport, Energy & Regulation"],
@@ -651,7 +651,7 @@ function fillSelect(id,vals,allLabel){
 function buildFilters(){
   fillSourceSelect();
   fillSelect("#f_track",uniqTokens("track",false),"All tracks");
-  fillSelect("#f_year",["Micro","Macro","Both"].filter(v=>DATA.some(d=>d.year===v)),"Both years");
+  { const ys=$("#f_year"); ys.innerHTML=""; ys.appendChild(new Option("All years","")); ["Micro","Macro","Both"].filter(v=>DATA.some(d=>d.year===v)).forEach(v=>ys.appendChild(new Option(v==="Both"?"Both (either year)":yearLabel(v),v))); }
   fillSelect("#f_day",uniqTokens("day",false),"All days");
   fillSelect("#f_area",uniqTokens("area",false),"All areas");
   fillSelect("#f_pe",uniqTokens("pe",true),"Any PE");
@@ -683,6 +683,8 @@ function match(d){
   if(F.q){const q=F.q.toLowerCase();const hay=(d.title+" "+d.summary+" "+d.id+" "+d.sub+" "+d.flags+" "+d.pe).toLowerCase();if(!hay.includes(q))return false;}
   return true;
 }
+const YEARLBL={"Micro":"Micro \u00b7 Year 1 \u00b7 odd years","Macro":"Macro \u00b7 Year 2 \u00b7 even years","Both":"Both years"};
+function yearLabel(y){return YEARLBL[y]||y;}
 function yearClass(y){return y==="Micro"?"micro":y==="Macro"?"macro":"both";}
 function chip(cls,txt){const c=el("span","chip "+cls,txt);return c;}
 
@@ -712,7 +714,7 @@ function renderList(){
     const og=originOf(d);
     badges.appendChild(el("span","srctag "+og.toLowerCase(),og));
     if(d.kind==="assessment")badges.appendChild(el("span","kindtag","Assessment"));
-    if(d.year)badges.appendChild(el("span","yr "+yearClass(d.year),d.year));
+    if(d.year)badges.appendChild(el("span","yr "+yearClass(d.year),yearLabel(d.year)));
     const favBtn=el("button","favbtn"+(isFav(d)?" on":""),isFav(d)?"\u2665":"\u2661");
     favBtn.type="button";
     favBtn.setAttribute("aria-pressed",isFav(d)?"true":"false");
