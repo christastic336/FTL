@@ -180,6 +180,19 @@ body.planview .shell{grid-template-columns:1fr}
 
 /* planner board */
 .boardsec{margin-bottom:26px}
+.tally{background:#fff;border:1px solid var(--lav2);border-radius:11px;padding:9px 12px;margin:0 0 12px}
+.tally .ttop{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--purple)}
+.tally .ttog{margin-left:auto;appearance:none;border:1px solid var(--line);background:var(--lav);color:var(--purple);border-radius:6px;font-size:11px;padding:2px 9px;cursor:pointer}
+.tally.min{padding:6px 12px}
+.tally .trow{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:6px}
+.tally .tlab{font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);min-width:118px}
+.tally .tchip{appearance:none;border:1px solid var(--lav2);background:var(--lav);color:var(--purple);border-radius:999px;font-size:11px;padding:2px 9px;cursor:pointer}
+.tally .tchip:disabled{cursor:default;opacity:1}
+.tally .tchip.warn{background:#FBF3E4;border-color:#EBD5A8;color:#8A5A00}
+.tally .tchip.on{background:var(--purple);color:#fff;border-color:var(--purple)}
+.tally .thint{font-size:11px;color:var(--muted);margin-top:6px}
+.boardsec.hlmode .pitem[data-pri="1"]{opacity:.35}
+.boardsec.hlmode .pitem.hl{opacity:1;background:#FFF6D6;border-radius:5px}
 .boardhead{display:flex;align-items:baseline;gap:10px;margin-bottom:10px;flex-wrap:wrap}
 .boardhead h3{font-family:"Fraunces",serif;font-size:18px;font-weight:600;color:var(--purple);margin:0}
 .boardhead .bnote{font-size:12px;color:var(--muted)}
@@ -838,6 +851,64 @@ function buildAssignPanel(d,done){
   return p;
 }
 
+
+/* ---------- live tally panel (primaries only) ---------- */
+const SPINE=[["Data & Graphing",["S4"]],["Argumentation & Literacy",["S6","S7","S8"]],["Experimental Design",["S1","S3"]],["Modeling",["S2"]],["Quantitative Reasoning",["S5"]]];
+const SEPNAME={S1:"Asking Questions",S2:"Models",S3:"Investigations",S4:"Analyzing Data",S5:"Math",S6:"Explanations",S7:"Argument",S8:"Communicating"};
+const TALLY_KEY="ftl.tally.collapsed.v1";
+let HL=null;
+function skillsOf(d){ const sc=sepCodes(d.sep); return SPINE.filter(x=>x[1].some(c=>sc.indexOf(c)>=0)).map(x=>x[0]); }
+function fitDay(d){ const m=/Day\s*(\d)/.exec(d.fit||""); return m?+m[1]:(+d.day||0); }
+function tallyCollapsed(){ try{return localStorage.getItem(TALLY_KEY)==="1";}catch(e){return false;} }
+function tallyPanel(t){
+  const box=el("div","tally"+(tallyCollapsed()?" min":""));
+  const top=el("div","ttop");
+  top.appendChild(el("b",null,"Live tally \u00b7 primaries only"));
+  const tg=el("button","ttog",tallyCollapsed()?"Show":"Hide"); tg.type="button";
+  tg.addEventListener("click",()=>{ try{localStorage.setItem(TALLY_KEY,tallyCollapsed()?"0":"1");}catch(e){} renderBoard(); });
+  top.appendChild(tg); box.appendChild(top);
+  if(tallyCollapsed()) return box;
+  const P=[]; let filled=0;
+  for(let dy=1;dy<=4;dy++)for(let bk=1;bk<=4;bk++){
+    const st=PLAN.slots[t.key+"-D"+dy+"-B"+bk]; const ids=(st&&st.primary)||[];
+    if(ids.length) filled++;
+    ids.forEach(id=>{ const d=lessonById(id); if(d) P.push({d:d,day:dy}); });
+  }
+  const row=(label)=>{ const r=el("div","trow"); r.appendChild(el("span","tlab",label)); box.appendChild(r); return r; };
+  const chipBtn=(r,txt,type,val,warn)=>{ const c=el("button","tchip"+(warn?" warn":"")+(HL&&HL.tk===t.key&&HL.type===type&&HL.val===val?" on":""),txt); c.type="button";
+    if(type) c.addEventListener("click",()=>{ HL=(HL&&HL.tk===t.key&&HL.type===type&&HL.val===val)?null:{tk:t.key,type:type,val:val}; renderBoard(); });
+    else c.disabled=true; r.appendChild(c); };
+  let r=row("Blocks"); chipBtn(r,filled+" of 16 have a primary",null,null,filled<16);
+  const mix={}; P.forEach(x=>{const a=x.d.area||"Other"; mix[a]=(mix[a]||0)+1;});
+  r=row("Subjects"); Object.keys(mix).sort((a,b)=>mix[b]-mix[a]).forEach(a=>chipBtn(r,mix[a]+" "+a,"area",a));
+  r=row("Skills spine"); SPINE.forEach(x=>{ const n=P.filter(y=>skillsOf(y.d).indexOf(x[0])>=0).length; chipBtn(r,n+" "+x[0],"skill",x[0],n===0); });
+  const off=P.filter(x=>fitDay(x.d)&&fitDay(x.d)!==x.day);
+  r=row("Day theme"); chipBtn(r,(P.length-off.length)+" of "+P.length+" on their theme day",null,null,false);
+  if(off.length) chipBtn(r,off.length+" off-theme","off","1",true);
+  const seps={}; P.forEach(x=>sepCodes(x.d.sep).forEach(c=>seps[c]=(seps[c]||0)+1));
+  const gaps=Object.keys(SEPNAME).filter(c=>!seps[c]);
+  if(gaps.length){ r=row("Practice gaps"); gaps.forEach(c=>chipBtn(r,c+" "+SEPNAME[c]+": none",null,null,true)); }
+  const pes={}; P.forEach(x=>peCodes(x.d.pe).forEach(c=>pes[c]=(pes[c]||0)+1));
+  const pk=Object.keys(pes);
+  r=row("KAS standards"); chipBtn(r,pk.length+" distinct PEs",null,null,false);
+  pk.filter(c=>pes[c]>=3).sort((a,b)=>pes[b]-pes[a]).forEach(c=>chipBtn(r,c+" \u00d7"+pes[c],"pe",c,true));
+  if(HL&&HL.tk===t.key) box.appendChild(el("div","thint","Highlighting matching primaries below. Click the chip again to clear."));
+  return box;
+}
+function applyHL(sec,tk){
+  if(!HL||HL.tk!==tk) return;
+  sec.classList.add("hlmode");
+  sec.querySelectorAll(".pitem").forEach(it=>{
+    if(!it.dataset.pri) return;
+    let hit=false; const v=HL.val;
+    if(HL.type==="area") hit=it.dataset.area===v;
+    else if(HL.type==="skill") hit=(it.dataset.skills||"").split("|").indexOf(v)>=0;
+    else if(HL.type==="pe") hit=(it.dataset.pe||"").split("|").indexOf(v)>=0;
+    else if(HL.type==="off"){ const w=it.querySelector(".pwarn"); hit=!!(w&&/Tagged Day/.test(w.textContent)); }
+    if(hit) it.classList.add("hl");
+  });
+}
+
 /* ---------- planner board ---------- */
 function renderBoard(){
   const box=$("#results"); box.innerHTML="";
@@ -856,11 +927,8 @@ function renderBoard(){
       if(st){ const a=(st.primary||[]).length,b=(st.secondary||[]).length; if(a||b)f++; pr+=a; se+=b; }
     }
     hd.appendChild(el("span","bstat",f+"/16 blocks \u00b7 "+pr+" primary \u00b7 "+se+" secondary"));
-    { const mix={}; for(let dy=1;dy<=4;dy++)for(let bk=1;bk<=4;bk++){ const st=PLAN.slots[t.key+"-D"+dy+"-B"+bk]; if(!st) continue;
-        (st.primary||[]).concat(st.secondary||[]).forEach(id=>{ const ld=lessonById(id)||PLACEHOLDERS[id]; const a=(ld&&ld.area)||"Other"; mix[a]=(mix[a]||0)+1; }); }
-      const txt=Object.keys(mix).sort((a,b)=>mix[b]-mix[a]).map(a=>mix[a]+" "+a).join(" \u00b7 ");
-      if(txt) hd.appendChild(el("span","bstat bmix","Mix: "+txt)); }
     sec.appendChild(hd);
+    sec.appendChild(tallyPanel(t));
     for(let dy=1;dy<=4;dy++){
       const row=el("div","dayrow");
       const dl=el("div","daylab");
@@ -891,7 +959,7 @@ function renderBoard(){
           if(!ids.length) bx.appendChild(el("div","pnone",pri==="primary"?"nothing assigned yet":"none"));
           ids.forEach(id=>{
             const ld=lessonById(id);
-            const it=el("div","pitem");
+            const it=el("div","pitem"); if(ld){ it.dataset.area=ld.area||""; it.dataset.skills=skillsOf(ld).join("|"); it.dataset.pe=peCodes(ld.pe).join("|"); it.dataset.pri=(pri==="primary")?"1":""; }
             const tx=el("div","ptxt");
             if(ld){
               const durl=driveUrl(ld);
@@ -931,6 +999,7 @@ function renderBoard(){
       }
       sec.appendChild(row);
     }
+    applyHL(sec,t.key);
     frag.appendChild(sec);
   });
   const orph=orphanSlots();
